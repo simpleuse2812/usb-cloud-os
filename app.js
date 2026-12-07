@@ -1,6 +1,6 @@
 const IS_LOCAL = location.hostname === "127.0.0.1" || location.hostname === "localhost";
-const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
-const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://qwjhdrmkmsxritjfznzc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_lVR8ofjOetcdFBqQsYzWzA_-pw2Qm27";
 const BUCKET = "usb-files";
 
 let zIndexCounter = 10;
