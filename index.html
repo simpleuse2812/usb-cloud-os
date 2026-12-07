@@ -19,13 +19,16 @@
     </div>
 
     <!-- File Explorer Window -->
-    <div class="window" id="win-explorer" style="top: 60px; left: 120px; width: 520px;">
+    <div class="window" id="win-explorer" style="top: 50px; left: 110px; width: 560px;">
       <div class="titlebar" onmousedown="startDrag(event, 'win-explorer')">
-        <span>📁 File Explorer (USB Storage)</span>
-        <button onclick="closeWindow('explorer')">✕</button>
+        <span>📁 File Explorer</span>
+        <div class="win-controls">
+          <button onclick="toggleMaximize('win-explorer')" title="Maximize">□</button>
+          <button onclick="closeWindow('explorer')" title="Close">✕</button>
+        </div>
       </div>
       <div class="toolbar">
-        <label class="btn">
+        <label class="btn primary">
           ⬆ Upload File
           <input type="file" id="file-upload" hidden onchange="uploadFile(event)" />
         </label>
@@ -35,16 +38,32 @@
     </div>
 
     <!-- Text / Code Editor Window -->
-    <div class="window hidden" id="win-editor" style="top: 100px; left: 260px; width: 500px;">
+    <div class="window hidden" id="win-editor" style="top: 90px; left: 220px; width: 540px;">
       <div class="titlebar" onmousedown="startDrag(event, 'win-editor')">
         <span>📝 Code / Notes Editor</span>
-        <button onclick="closeWindow('editor')">✕</button>
+        <div class="win-controls">
+          <button onclick="toggleMaximize('win-editor')" title="Maximize">□</button>
+          <button onclick="closeWindow('editor')" title="Close">✕</button>
+        </div>
       </div>
       <div class="toolbar">
         <input type="text" id="editor-filename" placeholder="filename.txt" value="notes.txt" />
-        <button class="btn primary" onclick="saveEditorFile()">💾 Save to USB</button>
+        <button class="btn primary" onclick="saveEditorFile()">💾 Save</button>
       </div>
       <textarea id="editor-content" placeholder="Write notes or code here..."></textarea>
+    </div>
+
+    <!-- App Runner & Media Viewer Window -->
+    <div class="window hidden" id="win-runner" style="top: 40px; left: 160px; width: 780px; height: 500px;">
+      <div class="titlebar" onmousedown="startDrag(event, 'win-runner')">
+        <span id="runner-title">▶ App Runner</span>
+        <div class="win-controls">
+          <a id="runner-download" class="btn small" download>⬇ Download</a>
+          <button onclick="toggleMaximize('win-runner')" title="Maximize">□</button>
+          <button onclick="closeWindow('runner')" title="Close">✕</button>
+        </div>
+      </div>
+      <div id="runner-body"></div>
     </div>
   </div>
 
@@ -56,8 +75,8 @@
       <button onclick="openWindow('editor')">📝 Editor</button>
     </div>
     <div class="status-tray">
-     <button id="shutdown-btn" onclick="shutdownOS()" style="background:#7f1d1d;color:#fecaca;border:none;padding:4px 10px;border-radius:5px;cursor:pointer;">⏻ Eject OS</button>
-      <span id="mode-badge">● USB Mode</span>
+      <button id="shutdown-btn" onclick="shutdownOS()">⏻ Eject OS</button>
+      <span id="mode-badge">● Checking...</span>
       <span id="clock">00:00</span>
     </div>
   </div>
