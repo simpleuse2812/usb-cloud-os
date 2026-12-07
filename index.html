@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USB Cloud OS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="desktop">
+    <!-- Desktop Icons -->
+    <div class="desktop-icon" ondblclick="openWindow('explorer')">
+      <span>📁</span>
+      <p>File Explorer</p>
+    </div>
+    <div class="desktop-icon" ondblclick="openWindow('editor')">
+      <span>📝</span>
+      <p>Code / Notes</p>
+    </div>
+
+    <!-- File Explorer Window -->
+    <div class="window" id="win-explorer" style="top: 60px; left: 120px; width: 520px;">
+      <div class="titlebar" onmousedown="startDrag(event, 'win-explorer')">
+        <span>📁 File Explorer (USB Storage)</span>
+        <button onclick="closeWindow('explorer')">✕</button>
+      </div>
+      <div class="toolbar">
+        <label class="btn">
+          ⬆ Upload File
+          <input type="file" id="file-upload" hidden onchange="uploadFile(event)" />
+        </label>
+        <button class="btn" onclick="loadFiles()">⟳ Refresh</button>
+      </div>
+      <div class="window-body" id="file-list">Loading...</div>
+    </div>
+
+    <!-- Text / Code Editor Window -->
+    <div class="window hidden" id="win-editor" style="top: 100px; left: 260px; width: 500px;">
+      <div class="titlebar" onmousedown="startDrag(event, 'win-editor')">
+        <span>📝 Code / Notes Editor</span>
+        <button onclick="closeWindow('editor')">✕</button>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="editor-filename" placeholder="filename.txt" value="notes.txt" />
+        <button class="btn primary" onclick="saveEditorFile()">💾 Save to USB</button>
+      </div>
+      <textarea id="editor-content" placeholder="Write notes or code here..."></textarea>
+    </div>
+  </div>
+
+  <!-- Taskbar -->
+  <div id="taskbar">
+    <button class="start-btn" onclick="openWindow('explorer')">⊞ Start</button>
+    <div class="task-items">
+      <button onclick="openWindow('explorer')">📁 Explorer</button>
+      <button onclick="openWindow('editor')">📝 Editor</button>
+    </div>
+    <div class="status-tray">
+     <button id="shutdown-btn" onclick="shutdownOS()" style="background:#7f1d1d;color:#fecaca;border:none;padding:4px 10px;border-radius:5px;cursor:pointer;">⏻ Eject OS</button>
+      <span id="mode-badge">● USB Mode</span>
+      <span id="clock">00:00</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
